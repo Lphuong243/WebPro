@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <persistence-unit name="emailListPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+        <class>User.user</class>
+
+        <properties>
+            <!-- Driver kết nối PostgreSQL -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+
+            <!-- URL kết nối cơ sở dữ liệu PostgreSQL trên Render -->
+            <!-- 1. Khi deploy trên dịch vụ Render (sử dụng Internal Database Host): -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://dpg-datt14ou01pc73aecb50-a:5432/email_list_db_jut9?sslmode=require"/>
+
+            <!-- 2. Khi chạy từ máy Local kết nối tới Render Postgres (sử dụng External Database Host): -->
+            <!-- <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://dpg-datt14ou01pc73aecb50-a.oregon-postgres.render.com:5432/email_list_db_jut9?sslmode=require"/> -->
+
+            <!-- Username PostgreSQL từ Render -->
+            <property name="jakarta.persistence.jdbc.user" value="email_list_db_jut9_user"/>
+
+            <!-- Password PostgreSQL từ Render -->
+            <property name="jakarta.persistence.jdbc.password" value="2hI1wdwOOKNvIH77Bilyuv4COJ7mkXDB"/>
+
+            <!-- Cấu hình EclipseLink / JPA -->
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.logging.level" value="FINE"/>
+        </properties>
+    </persistence-unit>
+</persistence>
